@@ -29,7 +29,7 @@
   "scripts": {
     "typechain": "npm run typechain-openzeppelin && npm run typechain-perp-oracle",
     "typechain-openzeppelin": "typechain --target ethers-v5 --out-dir ./typechain/openzeppelin './node_modules/@openzeppelin/contracts/build/contracts/**/*.json'",
-    "typechain-perp-oracle": "typechain --target ethers-v5 --out-dir ./typechain/perp-oracle './node_modules/@perp/perp-oracle-contract/artifacts/contracts/**/*.json'",
+    "typechain-perp-oracle": "typechain --target ethers-v5 --out-dir ./typechain/perp-oracle './node_modules/@perp/perp-oracle-contract/artifacts/contracts/interface/IPriceFeedDispatcher.sol/IPriceFeedDispatcher.json' './node_modules/@perp/perp-oracle-contract/artifacts/contracts/PythPriceFeed.sol/PythPriceFeed.json' './node_modules/@perp/perp-oracle-contract/artifacts/contracts/PythOnlyPriceFeedDispatcher.sol/PythOnlyPriceFeedDispatcher.json'",
     "clean": "rm -rf typechain && rm -rf artifacts && rm -rf cache",
     "test": "NODE_OPTIONS='--max-old-space-size=8192' hardhat --max-memory 8192 test",
     "parallel-test": "hardhat test --parallel",
@@ -43,13 +43,14 @@
     "lint-staged": "lint-staged",
     "prepack": "ts-node --files scripts/prepack.ts",
     "flatten": "ts-node --files scripts/flatten.ts",
+    "test:tesla-integration": "hardhat run --network optimismSepolia scripts/teslaBaseTokenIntegration.ts",
     "slither": "ts-node --files scripts/slither.ts"
   },
   "dependencies": {
     "@chainlink/contracts": "0.1.7",
     "@openzeppelin/contracts": "3.4.1-solc-0.7-2",
     "@openzeppelin/contracts-upgradeable": "3.4.2",
-    "@perp/perp-oracle-contract": "0.6.7",
+    "@perp/perp-oracle-contract": "file:../perp-oracle-contract",
     "@perp/voting-escrow": "1.2.0",
     "@uniswap/v3-core": "https://github.com/Uniswap/uniswap-v3-core/tarball/v1.0.0",
     "@uniswap/v3-periphery": "1.0.1"

@@ -8,6 +8,8 @@ import "hardhat-gas-reporter"
 import { HardhatUserConfig } from "hardhat/config"
 import "solidity-coverage"
 import "./mocha-test"
+import * as dotenv from "dotenv"
+dotenv.config()
 
 const config: HardhatUserConfig = {
     solidity: {
@@ -26,6 +28,10 @@ const config: HardhatUserConfig = {
     networks: {
         hardhat: {
             allowUnlimitedContractSize: true,
+        },
+        optimismSepolia: {
+            url: process.env.OP_SEPOLIA_URL || "https://sepolia.optimism.io",
+            accounts: process.env.OP_SEPOLIA_PKEY ? [process.env.OP_SEPOLIA_PKEY] : [],
         },
     },
     dependencyCompiler: {
